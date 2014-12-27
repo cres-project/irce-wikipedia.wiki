@@ -18,10 +18,33 @@
       ```
       brew install git
       ```
-* Rubyライブラリ各種をインストール: rspec, rsolr, libxml-ruby
+
+* Ruby環境のセットアップ
+
+   ```
+   $ git clone https://github.com/sstephenson/rbenv.git ~/.rbenv
+   ```
+   ~/.bashrc にてPATHを変更：
+   ```
+   export PATH=$HOME/.rbenv/shims:$PATH
+   ```
+   ruby-buildをインストール：
+   ```
+   $ sudo brew install ruby-build
+   ```
+   rubyをインストール
+   ```
+   $ rbenv install 2.2.0
+   $ rbenv global 2.2.0
+   $ rbenv rehash
+   $ ruby -v
+   ruby 2.2.0p0 (2014-12-25 revision 49005) [x86_64-darwin11.0]
+   ```
+
+* Rubyライブラリ各種をインストール: rspec, rsolr, libxml-ruby, etc.
     
     ```
-    sudo gem install rspec rsolr libxml-ruby
+    sudo gem install bundler rspec rsolr libxml-ruby sqlite3
     ```
 
 * KiwiライブラリをGithubから取得し、コンパイル:
