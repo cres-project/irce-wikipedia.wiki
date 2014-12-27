@@ -161,5 +161,6 @@ git clone https://gerrit.wikimedia.org/r/p/mediawiki/vendor.git
 cd mediawiki/extensions
 git clone https://git.wikimedia.org/git/mediawiki/extensions/ParserFunctions.git
 git clone https://git.wikimedia.org/git/mediawiki/extensions/Cite.git
-git clone https://git.wikimedia.org/git/mediawiki/extensions/Vector.git
+cd mediawiki/skins
+git clone https://git.wikimedia.org/git/mediawiki/skins/Vector.git
 ```
