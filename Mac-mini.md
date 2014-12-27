@@ -44,7 +44,7 @@
 * Rubyライブラリ各種をインストール: rspec, rsolr, libxml-ruby, etc.
     
     ```
-    sudo gem install bundler rspec rsolr libxml-ruby sqlite3
+    $ gem install bundler rspec rsolr libxml-ruby sqlite3
     ```
 
 * KiwiライブラリをGithubから取得し、コンパイル:
@@ -53,21 +53,9 @@
             
             ```
             wget http://piumarta.com/software/peg/peg-0.1.15.tar.gz
-            ```
-
-            ```
             tar zxvf peg-0.1.15.tar.gz
-            ```
-
-            ```
             cd peg-0.1.15
-            ```
-
-            ```
             make
-            ```
-
-            ```
             sudo make install
             ```
             
@@ -81,13 +69,7 @@
 
         ```
         git clone https://github.com/masao/kiwi.git
-        ```
-
-        ```
         cd kiwi
-        ```
-
-        ```
         make
         ```
 
@@ -96,14 +78,14 @@
 * Apacheの設定
     * 以下の設定を /etc/apache2/httpd.conf に追加しておく:
 
-```
-Alias /ircepedia /Users/masao/irce-wikipedia/webapp
-<Directory "/Users/masao/irce-wikipedia/webapp">
-  Options All MultiViews
-  AllowOverride All
-  AddHandler cgi-script .cgi
-</Directory>
-```
+      ```
+      Alias /ircepedia /Users/masao/irce-wikipedia/webapp
+      <Directory "/Users/masao/irce-wikipedia/webapp">
+        Options All MultiViews
+        AllowOverride All
+        AddHandler cgi-script .cgi
+      </Directory>
+      ```
 
 ## ircepediaスクリプトを取得
 
