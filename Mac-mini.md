@@ -102,6 +102,12 @@ http://localhost:18983/solr/ にアクセスしてみて、起動しているこ
 
 ## Wikipediaダンプの変換
 
+### Wikipediaダンプの取得
+
+* http://dumps.wikimedia.org/jawiki/
+
+から適当な日付のものを取得できる。たとえば http://dumps.wikimedia.org/jawiki/20141211/ など。
+
 ### xml2sqlのインストール
 
 まず xml2sql をインストールする。
