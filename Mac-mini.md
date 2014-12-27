@@ -134,6 +134,11 @@ sqlite3 my_wiki.sqlite < mediawiki-db.sql
 ```
 
 次に、データ変換する。
+
+```
+sudo php maintenance/importBackup.php --report 1000 ../jawiki-20141211-pages-meta-current1.xml.bz2
+```
+
 以下のコマンドで page.sql  revision.sql  text.sql  の3ファイルが生成される。
 ```
 xml2sql -m data/jawiki-20131005-pages-meta-current1.xml
@@ -141,7 +146,6 @@ xml2sql -m data/jawiki-20131005-pages-meta-current1.xml
 これらのうちページ情報が登録されている page.sql を取り込む。
 
 ```
-sqlite3 my_wiki.sqlite < mediawiki-db.sql
 sqlite-import.rb page.sql
 ```
 
