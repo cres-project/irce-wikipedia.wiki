@@ -157,6 +157,7 @@ data/jawiki-20131005-pages-meta-current4.xml
 
 ```
 git clone https://gerrit.wikimedia.org/r/p/mediawiki/core.git mediawiki
+git clone https://gerrit.wikimedia.org/r/p/mediawiki/vendor.git
 cd mediawiki/extensions
 git clone https://git.wikimedia.org/git/mediawiki/extensions/ParserFunctions.git
 git clone https://git.wikimedia.org/git/mediawiki/extensions/Cite.git
