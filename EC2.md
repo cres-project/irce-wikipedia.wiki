@@ -4,7 +4,7 @@
 
 ### 初期ログイン
 ```
-$ ssh -i ~/.ssh/cf-sx2cygwin.pem ec2-user@54.64.162.144
+$ ssh -i ~/.ssh/cf-sx2cygwin.pem ec2-user@54.64.162.xx
 ```
 
 初期ログインおよび初期設定を行い、動作ユーザを設定する：
@@ -26,7 +26,7 @@ $ sudo sed -e 's/ec2-user/masao/g' sudoers.d/cloud-init > sudoers.d/masao
 
 ```
 sudo yum install gcc
-sudo yum install httpd php php-xml
+sudo yum install httpd php php-xml php-mbstring
 sudo yum install mysql mysql-server
 sudo yum install git libxml2-devel
 ```
