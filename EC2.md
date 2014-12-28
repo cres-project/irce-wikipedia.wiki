@@ -100,3 +100,11 @@ Alias /mediawiki /home/masao/mediawiki
 ```
 wget http://dumps.wikimedia.org/jawiki/20141211/jawiki-20141211-pages-meta-current1.xml.bz2 http://dumps.wikimedia.org/jawiki/20141211/jawiki-20141211-pages-meta-current2.xml.bz2 http://dumps.wikimedia.org/jawiki/20141211/jawiki-20141211-pages-meta-current3.xml.bz2 http://dumps.wikimedia.org/jawiki/20141211/jawiki-20141211-pages-meta-current4.xml.bz2
 ```
+
+## Wikipediaダンプのインポート処理
+
+```
+php maintenance/importDump.php --report 10 --no-updates jawiki-20141211-pages-meta-current1.xml.bz2
+```
+
+のような処理を実行する。メモリおよびディスクIOの速度に応じて変わるが、相当に遅いのである程度の処理を終わるまでの時間を見込んでおく必要がある。
