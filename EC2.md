@@ -39,6 +39,30 @@ sudo service mysqld start
 sudo mysql_secure_installation
 ```
 
+/etc/my.cnf を以下の内容に編集する：
+```
+[mysqld]
+datadir=/var/lib/mysql
+socket=/var/lib/mysql/mysql.sock
+symbolic-links=0
+
+key_buffer_size=2GB
+max_allowed_packet=1G
+table_cache=256
+max_connections=500
+
+innodb_data_file_path = ibdata1:50M:autoextend
+innodb_buffer_pool_size=2G
+innodb_additional_mem_pool_size=40M
+innodb_log_file_size=250M
+innodb_log_buffer_size=8M
+innodb_flush_log_at_trx_commit=1
+
+[mysqld_safe]
+log-error=/var/log/mysqld.log
+pid-file=/var/run/mysqld/mysqld.pid
+```
+
 ### Apache HTTPDセットアップ
 
 ```
