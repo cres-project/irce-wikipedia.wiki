@@ -142,7 +142,7 @@ cd irce-wikipedia
 
 ## MediaWikiスキン IRCE-Vector の追加
 
-### （初回のみ）IRCE-Vectorリポジトリの追加
+### （初回のみ）IRCE-Vectorスキンの追加
 
 ```
 https://gerrit.wikimedia.org/r/mediawiki/skins/Vector
