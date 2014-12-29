@@ -26,9 +26,9 @@ $ sudo sed -e 's/ec2-user/masao/g' sudoers.d/cloud-init > sudoers.d/masao
 
 ```
 sudo yum install gcc
-sudo yum install httpd php php-xml php-mbstring
 sudo yum install mysql mysql-server
 sudo yum install git libxml2-devel
+sudo yum install httpd php php-xml php-mbstring php-mysql
 ```
 
 ### MySQLセットアップ
