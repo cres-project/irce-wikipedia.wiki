@@ -134,3 +134,34 @@ java -Dsolr.clustering.enabled=false -jar start.jar
 ```
 以上にて、Solrサーバが起動する。 http://localhost:18983/solr/ にアクセスしてみて、起動していることを確認すること。
 
+実際のWikipediaデータの索引付けは以下のスクリプトを実行する：
+```
+cd irce-wikipedia
+./ext-mediawiki.rb
+```
+
+## MediaWikiスキン IRCE-Vector の追加
+
+### （初回のみ）IRCE-Vectorリポジトリの追加
+
+```
+https://gerrit.wikimedia.org/r/mediawiki/skins/Vector
+cd Vector
+git checkout REL1_24
+git remote add upstream https://gerrit.wikimedia.org/r/mediawiki/skins/Vector
+git remote remove origin
+git remote add origin git@github.com:masao/IRCE-Vector.git
+git push --all
+```
+
+```
+git clone git@github.com:masao/IRCE-Vector.git
+cd mediawiki/skins
+ln -s ~/IRCE-Vector .
+```
+
+LocalSettings.php を編集し、IRCE-Vectorを採用する。
+```
+#require_once "$IP/skins/Vector/Vector.php";
+require_once "$IP/skins/IRCE-Vector/Vector.php";
+```
