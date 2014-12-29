@@ -125,3 +125,12 @@ Alias /ircepedia /home/masao/irce-wikipedia/webapp
   AddHandler cgi-script .rb
 </Directory>
 ```
+
+## Solr起動、設定確認、索引コピー
+
+```
+cd irce-wikipedia/solr/example
+java -Dsolr.clustering.enabled=false -jar start.jar
+```
+以上にて、Solrサーバが起動する。 http://localhost:18983/solr/ にアクセスしてみて、起動していることを確認すること。
+
