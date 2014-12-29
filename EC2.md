@@ -26,13 +26,13 @@ $ sudo sed -e 's/ec2-user/masao/g' sudoers.d/cloud-init > sudoers.d/masao
 
 ```
 sudo yum install gcc
-sudo yum install mysql mysql-server
+sudo yum install mysql mysql-server mysql-devel
 sudo yum install git libxml2-devel
 sudo yum install httpd php php-xml php-mbstring php-mysql
 ```
 
 ```
-sudo gem install bundler rspec rsolr libxml-ruby
+sudo gem install bundler rspec rsolr libxml-ruby mysql2
 ```
 
 ### MySQLセットアップ
