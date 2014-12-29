@@ -31,6 +31,10 @@ sudo yum install git libxml2-devel
 sudo yum install httpd php php-xml php-mbstring php-mysql
 ```
 
+```
+sudo gem install gem install bundler rspec rsolr libxml-ruby
+```
+
 ### MySQLセットアップ
 cf. http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/install-LAMP.html
 ```
@@ -121,4 +125,3 @@ Alias /ircepedia /home/masao/irce-wikipedia/webapp
   AddHandler cgi-script .rb
 </Directory>
 ```
-
