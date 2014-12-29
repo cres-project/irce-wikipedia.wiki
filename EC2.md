@@ -78,12 +78,40 @@ sudo service httpd start
 
 ```
 git clone https://gerrit.wikimedia.org/r/p/mediawiki/core.git mediawiki
-cd mediawiki
+git checkout REL1_24
 git clone https://gerrit.wikimedia.org/r/p/mediawiki/vendor.git
 cd extensions
 git clone https://git.wikimedia.org/git/mediawiki/extensions/ParserFunctions.git
 git clone https://git.wikimedia.org/git/mediawiki/extensions/Cite.git
-cd ../skins
+```
+
+すべての作業リポジトリを同一のバージョンに統一する。
+```
+git checkout REL1_24
+```
+
+## MediaWikiスキン IRCE-Vector の追加
+### （初回のみ）IRCE-Vectorスキンの追加
+```
+https://gerrit.wikimedia.org/r/mediawiki/skins/Vector
+cd Vector
+git checkout REL1_24
+git remote add upstream https://gerrit.wikimedia.org/r/mediawiki/skins/Vector
+git remote remove origin
+git remote add origin git@github.com:masao/IRCE-Vector.git
+git push --all
+```
+### スキンの追加
+```
+git clone git@github.com:masao/IRCE-Vector.git
+cd mediawiki/skins
+ln -s ~/IRCE-Vector .
+```
+
+LocalSettings.php を編集し、IRCE-Vectorを採用する。
+```
+#require_once "$IP/skins/Vector/Vector.php";
+require_once "$IP/skins/IRCE-Vector/Vector.php";
 ```
 
 ### Apache HTTPDの設定を追加
@@ -138,30 +166,4 @@ java -Dsolr.clustering.enabled=false -jar start.jar
 ```
 cd irce-wikipedia
 ./ext-mediawiki.rb
-```
-
-## MediaWikiスキン IRCE-Vector の追加
-
-### （初回のみ）IRCE-Vectorスキンの追加
-
-```
-https://gerrit.wikimedia.org/r/mediawiki/skins/Vector
-cd Vector
-git checkout REL1_24
-git remote add upstream https://gerrit.wikimedia.org/r/mediawiki/skins/Vector
-git remote remove origin
-git remote add origin git@github.com:masao/IRCE-Vector.git
-git push --all
-```
-
-```
-git clone git@github.com:masao/IRCE-Vector.git
-cd mediawiki/skins
-ln -s ~/IRCE-Vector .
-```
-
-LocalSettings.php を編集し、IRCE-Vectorを採用する。
-```
-#require_once "$IP/skins/Vector/Vector.php";
-require_once "$IP/skins/IRCE-Vector/Vector.php";
 ```
