@@ -158,6 +158,11 @@ mysql -u root -p mediawiki < current1.sql
 ```
 同じ要領で current2, current3, current4 も実行する。
 
+current3.sqlの実行中に以下のエラーが出現：
+```
+ERROR 1062 (23000) at line 487: Duplicate entry '2-' for key 'name_title'
+```
+
 ### （importDump.phpを使う場合）
 
 ```
