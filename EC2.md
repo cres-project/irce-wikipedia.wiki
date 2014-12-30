@@ -139,6 +139,19 @@ wget http://dumps.wikimedia.org/jawiki/20141211/jawiki-20141211-pages-meta-curre
 
 ## Wikipediaダンプのインポート処理
 
+### （MWDumperを使う場合）
+https://www.mediawiki.org/wiki/Manual:MWDumper にある方法を用いる。
+
+まず https://integration.wikimedia.org/ci/view/Java/job/MWDumper-package/ から mwdumper-1.16.jar をダウンロードしてくる。
+
+```
+java -jar mwdumper-1.16.jar --format=sql:1.5 jawiki-20141211-pages-meta-current1.xml.bz2 > current1.sql
+mysql -u root -p mediawiki < current1.sql
+```
+同じ要領で current2, current3, current4 も実行する。
+
+### （importDump.phpを使う場合）
+
 ```
 php maintenance/importDump.php --report 10 --no-updates jawiki-20141211-pages-meta-current1.xml.bz2
 ```
