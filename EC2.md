@@ -127,6 +127,10 @@ Alias /mediawiki /home/masao/mediawiki
 </Directory>
 ```
 
+/home/masaoの読み取り権限を許可する：
+```
+chmod a+rx /home/masao
+```
 ## Wikipediaダンプの取得
 
 ```
