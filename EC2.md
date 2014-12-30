@@ -110,7 +110,11 @@ chmod a+rx /home/masao
 
 http://ローカルマシンのアドレス/mediawiki/ にアクセスして、初期設定を行う。
 
-注意：この際、データベース内に保存する文字コードは バイナリ を選択し、UTF-8は選択しない（あとで MWDumper がエラーを出さないようにするため）。
+> 注意：この際、データベース内に保存する文字コードは バイナリ を選択し、UTF-8は選択しない.
+> 選択すると current3.sql の実行中に以下のエラーが出現：
+```
+ERROR 1062 (23000) at line 487: Duplicate entry '2-' for key 'name_title'
+```
 
 ### LocalSetting.phpの設定
 
@@ -171,10 +175,6 @@ mysql -u root -p mediawiki < current1.sql
 ```
 同じ要領で current2, current3, current4 も実行する。
 
-current3.sqlの実行中に以下のエラーが出現：
-```
-ERROR 1062 (23000) at line 487: Duplicate entry '2-' for key 'name_title'
-```
 
 ### （importDump.phpを使う場合）
 
