@@ -57,7 +57,7 @@ table_cache=256
 max_connections=500
 
 innodb_data_file_path = ibdata1:50M:autoextend
-innodb_buffer_pool_size=2G
+innodb_buffer_pool_size=500M
 innodb_additional_mem_pool_size=40M
 innodb_log_file_size=250M
 innodb_log_buffer_size=8M
