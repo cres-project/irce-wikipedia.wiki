@@ -142,8 +142,16 @@ wget http://dumps.wikimedia.org/jawiki/20141211/jawiki-20141211-pages-meta-curre
 ### （MWDumperを使う場合）
 https://www.mediawiki.org/wiki/Manual:MWDumper にある方法を用いる。
 
-まず https://integration.wikimedia.org/ci/view/Java/job/MWDumper-package/ から mwdumper-1.16.jar をダウンロードしてくる。
+まず https://integration.wikimedia.org/ci/view/Java/job/MWDumper-package/ から mwdumper-1.16.jar をダウンロードしておく。
 
+次に、初期データを削除する：
+```
+$ mysql -u root -p mediawiki
+mysql> DELETE FROM page; DELETE FROM text; DELETE FROM revision;
+mysql> exit
+```
+
+XMLダンプデータからSQLへの変換を行い、SQLデータをMySQLデータベースに投入する：
 ```
 java -jar mwdumper-1.16.jar --format=sql:1.5 jawiki-20141211-pages-meta-current1.xml.bz2 > current1.sql
 mysql -u root -p mediawiki < current1.sql
