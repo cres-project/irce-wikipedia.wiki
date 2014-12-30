@@ -22,6 +22,18 @@ cd /etc
 sudo sed -e 's/ec2-user/masao/g' sudoers.d/cloud-init > sudoers.d/masao
 ```
 
+microインスタンスとして起動するとswap領域が無いので、追加しておく（ひとまず2GBほど?）。
+http://stackoverflow.com/questions/17173972/how-do-you-add-swap-to-an-ec2-instance にある方法を採用：
+```
+sudo /bin/dd if=/dev/zero of=/var/swap.1 bs=1M count=1024
+sudo chmod 0600 /var/swap.1
+sudo /sbin/mkswap /var/swap.1
+sudo /sbin/swapon /var/swap.1
+```
+/etc/fstabに以下の1行を追加：
+```
+/var/swap.1 swap swap defaults 0 0
+```
 ### 開発環境インストール
 
 ```
