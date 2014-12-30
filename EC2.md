@@ -89,7 +89,7 @@ default-character-set=utf8
 default-character-set=utf8
 ```
 
-### Apache HTTPDセットアップ
+## Apache HTTPDセットアップ
 
 ```
 sudo chkconfig httpd on
