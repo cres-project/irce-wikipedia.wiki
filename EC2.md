@@ -1,6 +1,6 @@
 * [[Mac mini]]がフリーズしたので、ECにて動作検証テスト。
 
-## 環境セットアップ
+## 初期ログインと環境セットアップ
 
 ### 初期ログイン
 ```
@@ -22,6 +22,7 @@ cd /etc
 sudo sed -e 's/ec2-user/masao/g' sudoers.d/cloud-init > sudoers.d/masao
 ```
 
+### SWAP領域の追加
 microインスタンスとして起動するとswap領域が無いので、追加しておく（ひとまず2GBほど?）。
 http://stackoverflow.com/questions/17173972/how-do-you-add-swap-to-an-ec2-instance にある方法を採用：
 ```
@@ -34,7 +35,7 @@ sudo /sbin/swapon /var/swap.1
 ```
 /var/swap.1 swap swap defaults 0 0
 ```
-### 開発環境インストール
+## 開発環境インストール
 
 ```
 sudo yum install gcc
@@ -48,7 +49,7 @@ sudo yum install httpd php php-xml php-mbstring php-mysql php-intl php-pecl-apc
 sudo gem install bundler rspec rsolr libxml-ruby mysql2
 ```
 
-### MySQLセットアップ
+## MySQLセットアップ
 cf. http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/install-LAMP.html
 ```
 sudo chkconfig mysqld on
@@ -62,6 +63,7 @@ sudo mysql_secure_installation
 datadir=/var/lib/mysql
 socket=/var/lib/mysql/mysql.sock
 symbolic-links=0
+character_set_server=utf8
 
 key_buffer_size=2GB
 max_allowed_packet=1G
@@ -78,6 +80,13 @@ innodb_flush_log_at_trx_commit=1
 [mysqld_safe]
 log-error=/var/log/mysqld.log
 pid-file=/var/run/mysqld/mysqld.pid
+character_set_server=utf8
+
+[mysql]
+default-character-set=utf8
+
+[client]
+default-character-set=utf8
 ```
 
 ### Apache HTTPDセットアップ
