@@ -29,6 +29,7 @@ sudo yum install gcc
 sudo yum install mysql mysql-server mysql-devel
 sudo yum install git libxml2-devel ruby20-devel
 sudo yum install httpd php php-xml php-mbstring php-mysql
+sudo yum install ImageMagick
 ```
 
 ```
@@ -78,15 +79,14 @@ sudo service httpd start
 
 ```
 git clone https://gerrit.wikimedia.org/r/p/mediawiki/core.git mediawiki
+cd mediawiki
 git checkout REL1_24
 git clone https://gerrit.wikimedia.org/r/p/mediawiki/vendor.git
 cd extensions
 git clone https://git.wikimedia.org/git/mediawiki/extensions/ParserFunctions.git
+( cd ParserFunctions; git checkout REL1_24 )
 git clone https://git.wikimedia.org/git/mediawiki/extensions/Cite.git
-```
-
-すべての作業リポジトリを同一のバージョンに統一する。
-```
+( cd Cite; git checkout REL1_24 )
 git checkout REL1_24
 ```
 
