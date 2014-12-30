@@ -90,30 +90,6 @@ git clone https://git.wikimedia.org/git/mediawiki/extensions/Cite.git
 git checkout REL1_24
 ```
 
-## MediaWikiスキン IRCE-Vector の追加
-### （初回のみ）IRCE-Vectorスキンの追加
-```
-https://gerrit.wikimedia.org/r/mediawiki/skins/Vector
-cd Vector
-git checkout REL1_24
-git remote add upstream https://gerrit.wikimedia.org/r/mediawiki/skins/Vector
-git remote remove origin
-git remote add origin git@github.com:masao/IRCE-Vector.git
-git push --all
-```
-### スキンの追加
-```
-git clone git@github.com:masao/IRCE-Vector.git
-cd mediawiki/skins
-ln -s ~/IRCE-Vector .
-```
-
-LocalSettings.php を編集し、IRCE-Vectorを採用する。
-```
-#require_once "$IP/skins/Vector/Vector.php";
-require_once "$IP/skins/IRCE-Vector/Vector.php";
-```
-
 ### Apache HTTPDの設定を追加
 
 /etc/httpd/conf.d/mediawiki.conf を作成し、以下の内容をコピー：
@@ -131,6 +107,41 @@ Alias /mediawiki /home/masao/mediawiki
 ```
 chmod a+rx /home/masao
 ```
+
+http://ローカルマシンのアドレス/mediawiki/ にアクセスして、初期設定を行う。
+
+### LocalSetting.phpの設定
+
+[編集] リンクは不要なので、はずす：
+```
+$wgGroupPermissions['*']['edit']              = false;
+```
+
+## MediaWikiスキン IRCE-Vector の追加
+### （初回のみ）IRCE-Vectorスキンの追加
+```
+https://gerrit.wikimedia.org/r/mediawiki/skins/Vector
+cd Vector
+git checkout REL1_24
+git remote add upstream https://gerrit.wikimedia.org/r/mediawiki/skins/Vector
+git remote remove origin
+git remote add origin git@github.com:masao/IRCE-Vector.git
+git push --all
+```
+
+### スキンの追加
+```
+git clone git@github.com:masao/IRCE-Vector.git
+cd mediawiki/skins
+ln -s ~/IRCE-Vector .
+```
+
+LocalSettings.php を編集し、IRCE-Vectorを採用する。
+```
+#require_once "$IP/skins/Vector/Vector.php";
+require_once "$IP/skins/IRCE-Vector/Vector.php";
+```
+
 ## Wikipediaダンプの取得
 
 ```
