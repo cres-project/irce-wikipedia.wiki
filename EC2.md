@@ -28,7 +28,7 @@ sudo sed -e 's/ec2-user/masao/g' sudoers.d/cloud-init > sudoers.d/masao
 sudo yum install gcc
 sudo yum install mysql mysql-server mysql-devel
 sudo yum install git libxml2-devel ruby20-devel
-sudo yum install httpd php php-xml php-mbstring php-mysql
+sudo yum install httpd php php-xml php-mbstring php-mysql php-intl
 sudo yum install ImageMagick
 ```
 
