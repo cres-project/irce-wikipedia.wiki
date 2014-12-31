@@ -158,9 +158,10 @@ git push --all
 
 ### スキンの追加
 ```
-git clone git@github.com:masao/IRCE-Vector.git
 cd mediawiki/skins
-ln -s ~/IRCE-Vector .
+git clone git@github.com:masao/IRCE-Vector.git
+cd IRCE-Vector
+git checkout REL1_24
 ```
 
 LocalSettings.php を編集し、IRCE-Vectorを採用する。
