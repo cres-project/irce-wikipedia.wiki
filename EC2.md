@@ -136,6 +136,16 @@ ERROR 1062 (23000) at line 487: Duplicate entry '2-' for key 'name_title'
 
 ### LocalSetting.phpの設定
 
+名前空間をWikipedia本家と共通にする：
+```
+$wgExtraNamespaces[100] = "Portal";
+$wgExtraNamespaces[101] = "Portal‐ノート";
+$wgExtraNamespaces[102] = "プロジェクト";
+$wgExtraNamespaces[103] = "プロジェクト‐ノート";
+$wgExtraNamespaces[828] = "モジュール";
+$wgExtraNamespaces[829] = "モジュール‐ノート";
+```
+
 [編集] リンクは不要なので、はずす：
 ```
 $wgGroupPermissions['*']['edit']              = false;
