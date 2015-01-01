@@ -197,6 +197,11 @@ mysql -u root -p mediawiki < current1.sql
 ```
 同じ要領で current2, current3, current4 も実行する。
 
+すべてのインポートが終わったら、リダイレクト用テーブルを再作成する：
+```
+cd mediawiki
+php maintenance/refreshLinks.php --redirects-only
+```
 
 ### （importDump.phpを使う場合）
 
