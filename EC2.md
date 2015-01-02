@@ -205,10 +205,17 @@ mysql -u root -p mediawiki < current1.sql
 ```
 同じ要領で current2, current3, current4 も実行する。
 
-すべてのインポートが終わったら、リダイレクト用テーブルを再作成する：
+すべてのインポートが終わったら、リダイレクトやカテゴリなどのテーブルも再作成する：
 ```
-cd mediawiki
-php maintenance/refreshLinks.php --redirects-only
+wget http://dumps.wikimedia.org/jawiki/20141211/jawiki-20141211-redirect.sql.gz
+wget http://dumps.wikimedia.org/jawiki/20141211/jawiki-20141211-categorylinks.sql.gz http://dumps.wikimedia.org/jawiki/20141211/jawiki-20141211-category.sql.gz
+wget http://dumps.wikimedia.org/jawiki/20141211/jawiki-20141211-interwiki.sql.gz
+```
+```
+gzip -cd jawiki-20141211-redirect.sql.gz | mysql -u root -p mediawiki
+gzip -cd jawiki-20141211-category.sql.gz | mysql -u root -p mediawiki
+gzip -cd jawiki-20141211-categorylinks.sql.gz | mysql -u root -p mediawiki
+gzip -cd jawiki-20141211-interwiki.sql.gz | mysql -u root -p mediawiki
 ```
 
 ### （importDump.phpを使う場合）
