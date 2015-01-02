@@ -102,6 +102,7 @@ sudo service httpd start
 git clone https://gerrit.wikimedia.org/r/p/mediawiki/core.git mediawiki -b REL1_24
 git clone https://gerrit.wikimedia.org/r/p/mediawiki/vendor.git
 cd extensions
+git clone https://git.wikimedia.org/git/mediawiki/extensions/Interwiki.git -b REL1_24
 git clone https://git.wikimedia.org/git/mediawiki/extensions/ParserFunctions.git -b REL1_24
 git clone https://git.wikimedia.org/git/mediawiki/extensions/Cite.git -b REL1_24
 git clone https://git.wikimedia.org/git/mediawiki/extensions/Scribunto.git -b REL1_24
