@@ -253,3 +253,20 @@ java -Dsolr.clustering.enabled=false -jar start.jar
 cd irce-wikipedia
 ./ext-mediawiki.rb
 ```
+
+### Solr自動起動設定の追加
+
+```
+git clone git@github.com:masao/solr-initd.git
+sudo ln -s /home/masao/solr-initd/solr.initd /etc/init.d/solr
+sudo ln -s /home/masao/solr-initd/solr.conf /etc/solr.conf
+sudo ln -s /home/masao/solr-initd/solr.start /var/lib/
+sudo chkconfig --add solr
+sudo chkconfig solr on
+sudo service solr start
+```
+
+/etc/solr.conf の SOLR_HOME の内容だけ、以下のように修正しておく：
+```
+SOLR_HOME=/home/masao/irce-wikipedia/solr/example
+```
