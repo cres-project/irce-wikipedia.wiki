@@ -179,6 +179,12 @@ LocalSettings.php を編集し、IRCE-Vectorを採用する。
 require_once "$IP/skins/IRCE-Vector/Vector.php";
 ```
 
+### Wikimedia Commonsの画像を自動取得するようにする
+
+```
+$wgUseInstantCommons = true;
+```
+
 ## Wikipediaダンプの取得
 
 ```
