@@ -46,7 +46,7 @@ sudo yum install httpd php php-xml php-mbstring php-mysql php-intl php-pecl-apc
 ```
 
 ```
-sudo gem install bundler rspec rsolr libxml-ruby mysql2
+sudo gem install bundler rspec rsolr libxml-ruby mysql2 htmlentities
 ```
 
 ## MySQLセットアップ
