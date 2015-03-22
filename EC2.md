@@ -49,6 +49,11 @@ sudo yum install httpd php php-xml php-mbstring php-mysql php-intl php-pecl-apc
 sudo gem install bundler rspec rsolr libxml-ruby mysql2 htmlentities
 ```
 
+Ruby 2.1系より低いバージョンの場合は以下も必要：
+```
+sudo gem install string-scrub
+```
+
 ## MySQLセットアップ
 cf. http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/install-LAMP.html
 ```
