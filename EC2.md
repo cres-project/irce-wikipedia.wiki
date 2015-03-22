@@ -96,6 +96,17 @@ sudo chkconfig httpd on
 sudo service httpd start
 ```
 
+## PHP設定
+
+```
+sudo vi /etc/php.ini
+```
+
+デフォルトのメモリー量では処理できない場合があるので、制限値をあげておく（ひとまず516M）：
+```
+memory_limit = 512M
+```
+
 ## MediaWikiセットアップ
 
 ```
