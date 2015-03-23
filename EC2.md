@@ -1,5 +1,22 @@
 * [[Mac mini]]がフリーズしたので、ECにて動作検証テスト。
 
+## 目次
+
+* 初期ログインと環境セットアップ
+  * 初期ログイン
+  * SWAP領域の追加
+* 開発環境インストール
+* MySQLセットアップ
+* Apache HTTPDセットアップ
+* PHP設定
+* MediaWikiセットアップ
+  * Apache HTTPDの設定を追加
+  * LocalSetting.phpの設定
+* Wikipediaダンプのインポート処理
+  * Commonsウィキの画像メタデータのインポート処理
+* IRCEpediaの設定
+* Solr起動、設定確認、索引コピー
+
 ## 初期ログインと環境セットアップ
 
 ### 初期ログイン
@@ -107,7 +124,7 @@ sudo service httpd start
 sudo vi /etc/php.ini
 ```
 
-デフォルトのメモリー量では処理できない場合があるので、制限値をあげておく（ひとまず516M）：
+デフォルトのメモリー量では処理できない場合があるので、制限値をあげておく（ひとまず512M）：
 ```
 memory_limit = 512M
 ```
