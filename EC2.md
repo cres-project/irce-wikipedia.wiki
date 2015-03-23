@@ -13,12 +13,12 @@
   * Apache HTTPDの設定を追加
   * LocalSetting.phpの設定
 * [MediaWikiスキン IRCE-Vector の追加](#mediawiki%E3%82%B9%E3%82%AD%E3%83%B3-irce-vector-%E3%81%AE%E8%BF%BD%E5%8A%A0)
-* [Wikipediaダンプの取得とインポート処理]()
+* [Wikipediaダンプの取得とインポート処理](#wikipedia%E3%83%80%E3%83%B3%E3%83%97%E3%81%AE%E5%8F%96%E5%BE%97%E3%81%A8%E3%82%A4%E3%83%B3%E3%83%9D%E3%83%BC%E3%83%88%E5%87%A6%E7%90%86)
   * ダンプの取得
   * ダンプのインポート処理
   * Commonsウィキの画像メタデータのインポート処理
-* [IRCEpediaの設定]()
-* [Solr起動、設定確認、索引コピー]()
+* [IRCEpediaの設定](#ircepedia%E3%81%AE%E8%A8%AD%E5%AE%9A)
+* [Solr起動、設定確認、索引コピー](#solr%E8%B5%B7%E5%8B%95%E8%A8%AD%E5%AE%9A%E7%A2%BA%E8%AA%8D%E7%B4%A2%E5%BC%95%E3%82%B3%E3%83%94%E3%83%BC)
 
 ## 初期ログインと環境セットアップ
 
