@@ -2,20 +2,23 @@
 
 ## 目次
 
-* 初期ログインと環境セットアップ
+* [初期ログインと環境セットアップ](#%E5%88%9D%E6%9C%9F%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%A8%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97)
   * 初期ログイン
   * SWAP領域の追加
-* 開発環境インストール
-* MySQLセットアップ
-* Apache HTTPDセットアップ
-* PHP設定
-* MediaWikiセットアップ
+* [開発環境インストール](#%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)
+* [MySQLセットアップ](#mysql%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97)
+* [Apache HTTPDセットアップ](#apache-httpd%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97)
+* [PHP設定](#php%E8%A8%AD%E5%AE%9A)
+* [MediaWikiセットアップ](#mediawiki%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97)
   * Apache HTTPDの設定を追加
   * LocalSetting.phpの設定
-* Wikipediaダンプのインポート処理
+* [MediaWikiスキン IRCE-Vector の追加](#mediawiki%E3%82%B9%E3%82%AD%E3%83%B3-irce-vector-%E3%81%AE%E8%BF%BD%E5%8A%A0)
+* [Wikipediaダンプの取得とインポート処理]()
+  * ダンプの取得
+  * ダンプのインポート処理
   * Commonsウィキの画像メタデータのインポート処理
-* IRCEpediaの設定
-* Solr起動、設定確認、索引コピー
+* [IRCEpediaの設定]()
+* [Solr起動、設定確認、索引コピー]()
 
 ## 初期ログインと環境セットアップ
 
@@ -218,15 +221,16 @@ require_once "$IP/skins/IRCE-Vector/Vector.php";
 $wgUseInstantCommons = true;
 ```
 
-## Wikipediaダンプの取得
+## Wikipediaダンプの取得とインポート処理
+### Wikipediaダンプの取得
 
 ```
 wget http://dumps.wikimedia.org/jawiki/20141211/jawiki-20141211-pages-meta-current1.xml.bz2 http://dumps.wikimedia.org/jawiki/20141211/jawiki-20141211-pages-meta-current2.xml.bz2 http://dumps.wikimedia.org/jawiki/20141211/jawiki-20141211-pages-meta-current3.xml.bz2 http://dumps.wikimedia.org/jawiki/20141211/jawiki-20141211-pages-meta-current4.xml.bz2
 ```
 
-## Wikipediaダンプのインポート処理
+### Wikipediaダンプのインポート処理
 
-### （MWDumperを使う場合）
+#### （MWDumperを使う場合）
 https://www.mediawiki.org/wiki/Manual:MWDumper にある方法を用いる。
 
 まず https://integration.wikimedia.org/ci/view/Java/job/MWDumper-package/ から mwdumper-1.16.jar をダウンロードしておく。
@@ -258,7 +262,7 @@ gzip -cd jawiki-20141211-categorylinks.sql.gz | mysql -u root -p mediawiki
 gzip -cd jawiki-20141211-interwiki.sql.gz | mysql -u root -p mediawiki
 ```
 
-### （importDump.phpを使う場合）
+#### （importDump.phpを使う場合）
 
 ```
 php maintenance/importDump.php --report 10 --no-updates jawiki-20141211-pages-meta-current1.xml.bz2
