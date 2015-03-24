@@ -270,6 +270,32 @@ php maintenance/importDump.php --report 10 --no-updates jawiki-20141211-pages-me
 
 のような処理を実行する。メモリおよびディスクIOの速度に応じて変わるが、相当に遅いのである程度の処理を終わるまでの時間を見込んでおく必要がある（数日～1週間程度）。
 
+### Commonsウィキの画像メタデータのインポート処理
+
+リモートの [Commonsウィキ](https://commons.mediawiki.org) での画像を多用しているため、その画像のメタデータのみ、手元でインポート処理する（あわせて jawiki のローカル分も）。
+
+```
+wget http://dumps.wikimedia.org/jawiki/20141211/jawiki-20141211-image.sql.gz
+wget http://dumps.wikimedia.org/commonswiki/20150301/commonswiki-20150301-image.sql.gz
+```
+
+通常のMediaWiki用とは別途にMySQL上にデータベースを用意して、そちらにインポートする。
+ここでは、Commons用を<code>commonswiki</code>、jawiki用を<code>jawiki</code>として追加する。
+
+```
+mysql -u root -p
+mysql> create database commonswiki;
+Query OK, 1 row affected (0.00 sec)
+mysql> create database jawiki;
+Query OK, 1 row affected (0.00 sec)
+```
+
+SQLダンプをインポートする：
+```
+gzip -cd jawiki-20141211-image.sql.gz | mysql -u root -p jawiki
+gzip -cd commonswiki-20150301-image.sql.gz | mysql -u root -p commonswiki
+```
+
 ## IRCEpediaの設定
 
 /etc/httpd/conf.d/ircepedia.conf を作成し、以下の内容をコピー：
