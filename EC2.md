@@ -144,6 +144,7 @@ git clone https://git.wikimedia.org/git/mediawiki/extensions/Cite.git -b REL1_24
 git clone https://git.wikimedia.org/git/mediawiki/extensions/Scribunto.git -b REL1_24
 git clone https://git.wikimedia.org/git/mediawiki/extensions/GeoData.git -b REL1_24
 git clone https://git.wikimedia.org/git/mediawiki/extensions/Disambiguator.git -b REL1_24
+git clone https://git.wikimedia.org/git/mediawiki/extensions/ImageMap.git -b REL1_24
 ```
 
 ### Apache HTTPDの設定を追加
