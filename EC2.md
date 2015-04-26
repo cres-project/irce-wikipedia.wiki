@@ -66,6 +66,11 @@ sudo yum install httpd php php-xml php-mbstring php-mysql php-intl php-pecl-apc
 ```
 
 ```
+wget http://pkgs.repoforge.org/rpmforge-release/rpmforge-release-0.5.3-1.el7.rf.x86_64.rpm
+sudo rpm -ivh rpmforge-release-0.5.3-1.el7.rf.x86_64.rpm
+```
+
+```
 sudo gem install bundler rspec rsolr libxml-ruby mysql2 htmlentities
 ```
 
