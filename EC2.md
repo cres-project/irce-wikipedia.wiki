@@ -260,12 +260,14 @@ mysql -u root -p mediawiki < current1.sql
 wget http://dumps.wikimedia.org/jawiki/20141211/jawiki-20141211-redirect.sql.gz
 wget http://dumps.wikimedia.org/jawiki/20141211/jawiki-20141211-categorylinks.sql.gz http://dumps.wikimedia.org/jawiki/20141211/jawiki-20141211-category.sql.gz
 wget http://dumps.wikimedia.org/jawiki/20141211/jawiki-20141211-interwiki.sql.gz
+wget http://dumps.wikimedia.org/jawiki/20141211/jawiki-20141211-page_props.sql.gz
 ```
 ```
 gzip -cd jawiki-20141211-redirect.sql.gz | mysql -u root -p mediawiki
 gzip -cd jawiki-20141211-category.sql.gz | mysql -u root -p mediawiki
 gzip -cd jawiki-20141211-categorylinks.sql.gz | mysql -u root -p mediawiki
 gzip -cd jawiki-20141211-interwiki.sql.gz | mysql -u root -p mediawiki
+gzip -cd jawiki-20141211-page_props.sql.gz | mysql -u root -p mediawiki
 ```
 
 #### （importDump.phpを使う場合）
