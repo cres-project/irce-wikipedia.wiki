@@ -57,6 +57,11 @@ sudo /sbin/swapon /var/swap.1
 ```
 ## 開発環境インストール
 
+セキュリティ環境更新：
+```
+sudo yum install yum-cron-security
+```
+
 ```
 sudo yum install gcc
 sudo yum install sysstat
