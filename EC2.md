@@ -5,6 +5,7 @@
 * [初期ログインと環境セットアップ](#%E5%88%9D%E6%9C%9F%E3%83%AD%E3%82%B0%E3%82%A4%E3%83%B3%E3%81%A8%E7%92%B0%E5%A2%83%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97)
   * 初期ログイン
   * SWAP領域の追加
+  * セキュリティ環境設定
 * [開発環境インストール](#%E9%96%8B%E7%99%BA%E7%92%B0%E5%A2%83%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)
 * [MySQLセットアップ](#mysql%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97)
 * [Apache HTTPDセットアップ](#apache-httpd%E3%82%BB%E3%83%83%E3%83%88%E3%82%A2%E3%83%83%E3%83%97)
@@ -55,12 +56,16 @@ sudo /sbin/swapon /var/swap.1
 ```
 /var/swap.1 swap swap defaults 0 0
 ```
-## 開発環境インストール
 
-セキュリティ環境更新：
+### セキュリティ環境設定
 ```
+sudo yum update
 sudo yum install yum-cron-security
+sudo service yum-cron start
+sudo chkconfig yum-cron on
 ```
+
+## 開発環境インストール
 
 ```
 sudo yum install gcc
